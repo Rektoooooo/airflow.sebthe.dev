@@ -53,7 +53,11 @@ export function FactsSection() {
                     </>
                   ),
                 },
-                { label: "Accounts", value: "One license covers every account on the Mac." },
+                {
+                  label: "License",
+                  value:
+                    "Works on up to 3 Macs, for every account on each. You can free a Mac yourself in Polar’s customer portal.",
+                },
               ]}
             />
           </Reveal>

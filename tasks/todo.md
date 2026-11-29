@@ -59,7 +59,7 @@ Goal: the Airflow sales page should read as a sibling of Bow (bowbrowser.sebthe.
 - [x] `public/appcast.xml` untouched, valid (xmllint)
 - [x] `public/updates/.gitkeep`
 - [x] Download → `/Airflow.dmg` (no fake file)
-- [x] `export const CHECKOUT_URL = "#";` exact line in `src/lib/config.ts`
+- [x] `export const CHECKOUT_URL = "#";` exact line in `src/lib/config.ts` (later replaced by the Polar link, as asked)
 - [x] Deploy workflow publishes `dist/` built from `public/` verbatim
 
 ## Steps
@@ -94,5 +94,6 @@ Goal: the Airflow sales page should read as a sibling of Bow (bowbrowser.sebthe.
   overflowed on phones; the streamlines crossed the headline; the overlapping hero popovers hid each other's
   readouts; screenshot text under 9 px (phone hero, fan strip, helper shot).
 - **Not checked:** Safari (Chromium only).
-- **Waiting on the user:** the Polar checkout link in `CHECKOUT_URL`; the public GitHub repo, Pages and the DNS record
-  for airflow.sebthe.dev.
+- **Polar:** `CHECKOUT_URL` now holds the real checkout link; the pricing and requirements copy says a license works
+  on up to 3 Macs (freed in Polar's customer portal) and how tax is handled (EU incl. VAT, US sales tax at checkout).
+- **Waiting on the user:** the public GitHub repo, Pages and the DNS record for airflow.sebthe.dev.

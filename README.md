@@ -14,17 +14,18 @@ notes: `tasks/todo.md`.
 - `src/sections/`: the single page (hero, why Airflow, features, safety, pricing, requirements and privacy,
   closing banner and footer).
 - `src/components/`: nav, buttons, the wash and `Streamlines`, the toast demo, layout and type.
-- `src/lib/config.ts`: `CHECKOUT_URL` (the Polar checkout link, still a placeholder), the DMG path and the price.
+- `src/lib/config.ts`: `CHECKOUT_URL` (the Polar checkout link), the DMG path and the price.
 - `src/assets/`: 1x and 2x WebP screenshots and icons, made from Airflow's `screenshots/` by
   `node scripts/make-assets.mjs ../Airflow/screenshots` (it also writes `public/favicon.png` and
   `public/apple-touch-icon.png`).
 - `public/og-image.jpg`: the link preview, a 1200 × 630 screenshot of `scripts/og.html`.
 - `public/`: copied verbatim into `dist/` by the build.
 
-## Before the first release
+## The checkout link
 
-Paste the Polar checkout link into `CHECKOUT_URL` in `src/lib/config.ts` and commit it: Airflow's
-`Scripts/publish.sh` refuses to publish while it is `"#"`, and it only commits `public/` itself.
+`CHECKOUT_URL` in `src/lib/config.ts` is Polar's checkout for Airflow ($4.99 once; a license works on up to 3 Macs).
+Airflow's `Scripts/publish.sh` refuses to publish while it is `"#"`, and it only commits `public/` itself, so a change
+to the link is committed here by hand.
 
 ## Written by Airflow's release script
 

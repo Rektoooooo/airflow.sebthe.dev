@@ -97,7 +97,7 @@ export function Hero() {
               <BuyButton />
             </div>
             <p style={{ animationDelay: "360ms" }} className="mt-5 animate-fade-up text-[14px] text-ink/55">
-              {TRIAL_DAYS}-day free trial, then {PRICE} once. One license covers every account on the Mac.
+              {TRIAL_DAYS}-day free trial, then {PRICE} once. One license works on up to 3 Macs.
             </p>
           </header>
 

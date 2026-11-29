@@ -54,8 +54,11 @@ export function Pricing() {
                 </span>
               </p>
               <p className="mt-6 max-w-md text-[17px] leading-relaxed text-ink-2/85">
-                Use everything free for {TRIAL_DAYS} days. Then buy a license through Polar. One license covers every
-                account on your Mac.
+                Use everything free for {TRIAL_DAYS} days. Then buy a license through Polar. One license works on up to
+                3 Macs, for every account on each.
+              </p>
+              <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-muted-foreground">
+                In the EU the price includes VAT. In the US, sales tax is added at checkout.
               </p>
               <div className={`${CTA_ROW} mt-8`}>
                 <TrialButton />
@@ -79,7 +82,8 @@ export function Pricing() {
                 </div>
               </div>
               <p className="mt-10 border-t border-ink/8 pt-5 text-[14.5px] text-muted-foreground">
-                Enter your key in Airflow’s Settings, under License.
+                Enter your key in Airflow’s Settings, under License. Moving to a new Mac? Free the old one yourself in
+                Polar’s customer portal.
               </p>
             </div>
           </div>

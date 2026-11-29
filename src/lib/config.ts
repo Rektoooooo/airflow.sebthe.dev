@@ -1,6 +1,5 @@
-/** Where "Buy" goes. */
-// TODO: replace with the real Polar checkout link once the product exists.
-export const CHECKOUT_URL = "#";
+/** Where "Buy" goes: Polar's checkout for Airflow. Airflow's Scripts/publish.sh refuses to publish while it is "#". */
+export const CHECKOUT_URL = "https://buy.polar.sh/polar_cl_1sbIFbZXCq5lMbOT8UwJnt3NYalUjeuhXDT2c1YpiOA";
 
 /** Written into public/ by Airflow's Scripts/release.sh. */
 export const DMG_URL = "/Airflow.dmg";
