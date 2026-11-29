@@ -1,54 +1,27 @@
-import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 export function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
-/** The page column: full width up to 1536px, with the gutters that line up with the nav. */
+/** The page column, with the gutters the nav lines up with. */
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className={cx("mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8", className)}>{children}</div>;
+}
+
+/** A full-width band closed by a hairline. Its Rail draws the two faint guide lines that run down the page. */
+export function Band({ className, children, ...rest }: ComponentPropsWithoutRef<"section">) {
   return (
-    <div className={cx("mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-12 xl:px-24", className)}>{children}</div>
+    <section className={cx("border-b border-ink/7", className)} {...rest}>
+      <Container>{children}</Container>
+    </section>
   );
 }
 
-type SectionProps<T extends ElementType> = {
-  as?: T;
-  className?: string;
-  innerClassName?: string;
-  children: ReactNode;
-} & Omit<ComponentPropsWithoutRef<T>, "as" | "className" | "children">;
-
-/** A full-width band closed by a hairline, holding a Container. */
-export function Section<T extends ElementType = "section">({
-  as,
-  className,
-  innerClassName,
-  children,
-  ...rest
-}: SectionProps<T>) {
-  const Tag = (as ?? "section") as ElementType;
+export function Rail({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <Tag className={cx("mx-auto w-full border-b border-black/6", className)} {...rest}>
-      <Container className={innerClassName}>{children}</Container>
-    </Tag>
+    <div className={cx("border-ink/7 px-2 py-20 sm:border-x sm:px-8 md:py-28 lg:px-14 xl:py-32", className)}>
+      {children}
+    </div>
   );
-}
-
-const railPadding = {
-  default: "px-6 py-12 sm:px-8 sm:py-16 md:px-14 md:py-24 xl:px-36",
-  narrow: "px-6 py-12 sm:px-8 md:px-14 md:py-16 xl:px-66",
-  none: "",
-} as const;
-
-/** The bordered inner column: the two faint vertical guide lines that run down the whole page. */
-export function Rail({
-  pad = "default",
-  className,
-  children,
-}: {
-  pad?: keyof typeof railPadding;
-  className?: string;
-  children: ReactNode;
-}) {
-  return <div className={cx("border-x border-black/6", railPadding[pad], className)}>{children}</div>;
 }

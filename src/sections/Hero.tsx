@@ -1,70 +1,127 @@
-import { Nav } from "../components/Nav";
 import { Wash } from "../components/Wash";
-import { TrialButton, BuyButton } from "../components/Buttons";
+import { Streamlines } from "../components/Streamlines";
+import { CTA_ROW, TrialButton, BuyButton } from "../components/Buttons";
 import { Shot } from "../components/Shot";
-import light from "../assets/1-popover-auto.webp";
-import dark from "../assets/2-popover-full-blast-dark.webp";
+import { HERO_COLUMN } from "../components/Nav";
+import { cx } from "../components/layout";
+import { PRICE, TRIAL_DAYS } from "../lib/config";
+import auto from "../assets/popover-auto.webp";
+import auto2x from "../assets/popover-auto@2x.webp";
+import blast from "../assets/popover-full-blast.webp";
+import blast2x from "../assets/popover-full-blast@2x.webp";
+
+function Popover({
+  src,
+  src2x,
+  alt,
+  height,
+  delay,
+  bob,
+  className,
+}: {
+  src: string;
+  src2x: string;
+  alt: string;
+  height: number;
+  delay: number;
+  bob: number;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cx("relative w-[47%] max-w-[288px] animate-rise", className)}
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <div style={{ animation: `hover-y 5.5s ease-in-out ${bob}s infinite alternate` }}>
+        <Shot
+          src={src}
+          src2x={src2x}
+          alt={alt}
+          width={304}
+          height={height}
+          eager
+          className="w-full rounded-[18px] shadow-[0_44px_80px_-34px_rgba(52,36,130,0.5),0_14px_32px_-18px_rgba(30,20,80,0.35)] ring-1 ring-white/70 sm:rounded-[22px]"
+        />
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
   return (
-    <div id="top" className="p-2 pb-0 md:p-4 md:pb-0">
-      <div className="relative overflow-hidden rounded-xl bg-muted shadow-xl md:rounded-2xl lg:rounded-3xl">
-        <Wash strong />
-        <Nav />
-        <header className="relative z-10 px-6 pt-14 pb-10 text-center max-sm:text-left sm:pt-16 md:pt-20">
-          <p
-            style={{ animationDelay: "80ms" }}
-            className="mb-4 inline-flex h-6 animate-fade-up items-center rounded-full border border-ink/20 px-2.5 font-display text-xs font-[550] tracking-[0.01em] text-ink/70"
-          >
-            For Apple Silicon Macs
-          </p>
-          <h1
-            style={{ animationDelay: "160ms" }}
-            className="animate-fade-up font-display text-4xl leading-10 font-[450] tracking-display text-ink md:text-[44px] md:leading-12 xl:text-5xl xl:leading-13"
-          >
-            Fan control for your Mac,
-            <br className="max-sm:hidden" /> built so it can’t lock you out.
-          </h1>
-          <p
-            style={{ animationDelay: "220ms" }}
-            className="mx-auto mt-5 max-w-xl animate-fade-up text-base text-ink/65 xl:text-lg"
-          >
-            A menu bar app that sets your fans and confirms they actually changed. Every run starts from Auto, and macOS
-            takes the fans back if anything goes wrong.
-          </p>
-          <div
-            style={{ animationDelay: "280ms" }}
-            className="mt-8 flex animate-fade-up flex-wrap gap-3 sm:justify-center"
-          >
-            <TrialButton />
-            <BuyButton />
-          </div>
-          <p style={{ animationDelay: "320ms" }} className="mt-4 animate-fade-up text-sm text-ink/55">
-            7-day free trial. Then $4.99, once. One license covers every account on your Mac.
-          </p>
-        </header>
+    <div id="top" data-qa="hero" className="p-2 pb-0 md:p-4 md:pb-0">
+      <div className="relative isolate overflow-hidden rounded-[20px] shadow-[0_30px_80px_-44px_rgba(40,30,110,0.45)] ring-1 ring-ink/8 md:rounded-[28px]">
+        <Wash variant="hero" grain />
+        <Streamlines className="hero-stream" />
+
         <div
-          style={{ animationDelay: "420ms" }}
-          className="relative z-10 mx-auto flex h-72 max-w-3xl animate-rise items-start justify-center gap-4 overflow-hidden px-6 sm:h-96 sm:gap-8"
+          className={cx(
+            HERO_COLUMN,
+            "relative grid items-center gap-x-10 gap-y-14 pt-28 pb-12 sm:pb-16 md:pt-32 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:pt-36 lg:pb-24",
+          )}
         >
-          <Shot
-            src={light}
-            alt="Airflow’s menu bar popover in Auto: both fans resting, CPU at 62 °C, GPU at 49 °C"
-            width={608}
-            height={1186}
-            eager
-            className="max-w-[300px] min-w-0 flex-1 basis-0 rounded-t-3xl shadow-[0_20px_50px_-12px_rgba(60,40,120,0.35)] ring-1 ring-black/8"
-          />
-          <Shot
-            src={dark}
-            alt="The popover in dark mode on Full blast, both fans spinning"
-            width={608}
-            height={1188}
-            eager
-            className="mt-10 max-w-[300px] min-w-0 flex-1 basis-0 rounded-t-3xl shadow-[0_20px_50px_-12px_rgba(60,40,120,0.35)] ring-1 ring-black/8"
-          />
+          <header className="max-w-[640px]">
+            <a
+              href="#requirements"
+              style={{ animationDelay: "60ms" }}
+              className="inline-flex h-8 animate-fade-up items-center gap-2 rounded-full border border-ink/14 bg-white/45 pr-3 pl-3.5 font-mono text-[12.5px] font-medium text-ink-2 backdrop-blur-md transition-colors hover:bg-white/75"
+            >
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-ok ring-4 ring-ok/18" />
+              Apple Silicon · macOS 26
+              <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5 text-ink/50">
+                <path
+                  d="m6 4 4 4-4 4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+            <h1
+              style={{ animationDelay: "140ms" }}
+              className="mt-6 animate-fade-up display text-[40px] leading-[1.04] sm:text-[52px] lg:text-[50px] xl:text-[58px]"
+            >
+              Fan control for your Mac, built so it can’t lock you out.
+            </h1>
+            <p
+              style={{ animationDelay: "220ms" }}
+              className="mt-6 max-w-[34em] animate-fade-up text-[17px] leading-relaxed text-ink-2/85 sm:text-lg"
+            >
+              A menu bar app that sets your fans and checks that they really changed. Every run starts from Auto, and if
+              the helper stops or the Mac runs hot, the fans go back to macOS.
+            </p>
+            <div data-hero-cta style={{ animationDelay: "300ms" }} className={cx(CTA_ROW, "mt-8 animate-fade-up")}>
+              <TrialButton />
+              <BuyButton />
+            </div>
+            <p style={{ animationDelay: "360ms" }} className="mt-5 animate-fade-up text-[14px] text-ink/55">
+              {TRIAL_DAYS}-day free trial, then {PRICE} once. One license covers every account on the Mac.
+            </p>
+          </header>
+
+          <div className="relative mx-auto flex w-full max-w-[520px] items-start justify-center lg:max-w-[600px]">
+            <Popover
+              src={auto}
+              src2x={auto2x}
+              height={593}
+              alt="Airflow’s menu bar popover on Auto: both fans off and resting while cool, CPU at 62 °C"
+              delay={420}
+              bob={0}
+              className="z-10 mt-14 sm:mt-20"
+            />
+            <Popover
+              src={blast}
+              src2x={blast2x}
+              height={594}
+              alt="The popover in dark mode on Full blast: the fans at 4 297 and 4 740 rpm, and a toast saying Full blast · confirmed"
+              delay={540}
+              bob={-2.75}
+              className="-ml-[6%]"
+            />
+          </div>
         </div>
-        <div className="pointer-events-none absolute inset-0 z-20 rounded-xl shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] md:rounded-2xl lg:rounded-3xl" />
       </div>
     </div>
   );

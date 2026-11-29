@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  The link preview (public/og-image.jpg). Render it at 1200 × 630 after `npm install`, e.g. with Playwright:
+  open this file, screenshot the viewport as JPEG (quality 90). Fonts and the icon load from this repo.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Mona Sans";
+        src: url(../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2) format("woff2");
+        font-weight: 200 900;
+        font-stretch: 75% 125%;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url(../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2)
+          format("woff2");
+        font-weight: 100 800;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        font-family: "Mona Sans";
+        color: #17151f;
+        background:
+          radial-gradient(42% 60% at 0% 90%, rgba(255, 199, 178, 0.95) 0%, rgba(255, 199, 178, 0) 72%),
+          radial-gradient(46% 60% at 100% 0%, rgba(190, 150, 255, 0.85) 0%, rgba(190, 150, 255, 0) 70%),
+          radial-gradient(50% 60% at 80% 80%, rgba(150, 170, 255, 0.7) 0%, rgba(150, 170, 255, 0) 72%),
+          linear-gradient(180deg, #efeaff 0%, #f3f0ff 55%, #eef0ff 100%);
+      }
+      svg {
+        position: absolute;
+        inset: 0;
+      }
+      .copy {
+        position: absolute;
+        left: 88px;
+        top: 96px;
+        width: 820px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-weight: 640;
+        font-stretch: 114%;
+        font-size: 44px;
+        letter-spacing: -0.03em;
+      }
+      .brand img {
+        width: 96px;
+        height: 96px;
+        margin: -8px;
+      }
+      h1 {
+        margin: 56px 0 0;
+        font-weight: 620;
+        font-stretch: 114%;
+        font-size: 64px;
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      p {
+        margin: 34px 0 0;
+        font-family: "JetBrains Mono";
+        font-size: 22px;
+        color: rgba(23, 21, 31, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <svg viewBox="0 0 1200 630" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" x2="1200" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#f5866c" />
+          <stop offset="0.5" stop-color="#b46cff" />
+          <stop offset="1" stop-color="#4f7dff" />
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#g)" stroke-linecap="round" opacity="0.55">
+        <path d="M -100 512 Q 75 482 250 512 T 600 512 T 950 512 T 1300 512" stroke-width="2" />
+        <path d="M -100 536 Q 75 506 250 536 T 600 536 T 950 536 T 1300 536" stroke-width="3.5" />
+        <path d="M -100 560 Q 75 530 250 560 T 600 560 T 950 560 T 1300 560" stroke-width="2" />
+      </g>
+    </svg>
+    <div class="copy">
+      <div class="brand"><img src="../public/apple-touch-icon.png" alt="" />Airflow</div>
+      <h1>Fan control for your Mac, built so it can’t lock you out.</h1>
+      <p>7-day free trial · $4.99 once · Apple Silicon</p>
+    </div>
+  </body>
+</html>

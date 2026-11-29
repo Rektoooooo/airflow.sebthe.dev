@@ -1,7 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/geist";
-import "@fontsource-variable/geist-mono";
+// Self-hosted fonts (no requests to other servers). Mona Sans with its width axis, for the semi-expanded display.
+import "@fontsource-variable/mona-sans/wdth.css";
+import "@fontsource-variable/jetbrains-mono";
 import "./index.css";
 import App from "./App";
 

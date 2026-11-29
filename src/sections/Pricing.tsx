@@ -1,64 +1,90 @@
 import { Check, Lock } from "lucide-react";
-import { Container } from "../components/layout";
-import { H2, H3 } from "../components/typography";
+import { Band, Rail } from "../components/layout";
+import { H2, Status } from "../components/typography";
 import { Reveal } from "../components/Reveal";
 import { Wash } from "../components/Wash";
-import { TrialButton, BuyButton } from "../components/Buttons";
+import { BuyButton, CTA_ROW, TrialButton } from "../components/Buttons";
+import { PRICE, TRIAL_DAYS } from "../lib/config";
 
-const KEEPS = [
-  "Temperatures and live readouts",
-  "Auto: macOS runs the fans as it always did",
-  "The menu bar app and airflowctl status",
-];
+const KEEPS = ["Temperatures", "Live readouts", "Auto, where macOS runs the fans"];
+const NEEDS = ["Presets", "Curves", "Fixed speeds", "Full blast and its hotkey"];
+
+function List({ items, icon }: { items: string[]; icon: "keep" | "lock" }) {
+  return (
+    <ul className="mt-4 space-y-2.5">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3 text-[16px] leading-snug text-ink-2">
+          <span
+            aria-hidden="true"
+            className={
+              icon === "keep"
+                ? "mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-ok/14 text-ok"
+                : "mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-brand/14 text-brand-content"
+            }
+          >
+            {icon === "keep" ? (
+              <Check className="size-3" strokeWidth={3} />
+            ) : (
+              <Lock className="size-2.5" strokeWidth={3} />
+            )}
+          </span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function Pricing() {
   return (
-    <section id="pricing" className="mx-auto w-full py-14 sm:py-16 xl:py-24">
-      <Container>
-        <div className="relative isolate overflow-hidden rounded-2xl px-4 py-16 text-center sm:px-8 sm:py-24">
-          <Wash strong />
-          <Reveal className="relative">
-            <p className="mb-3 text-sm font-medium text-brand-content md:text-base">Pricing</p>
-            <H2>$4.99, once.</H2>
-            <p className="mx-auto mt-4 max-w-md text-base text-ink/65 xl:text-lg">
-              7-day free trial. Then $4.99, once. One license covers every account on your Mac.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <TrialButton />
-              <BuyButton />
+    <Band id="pricing" data-qa="pricing" aria-labelledby="pricing-title">
+      <Rail>
+        <Reveal>
+          <div className="grid overflow-hidden rounded-[28px] ring-1 ring-ink/8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+            <div className="relative isolate px-6 py-10 sm:px-10 sm:py-14 xl:px-14">
+              <Wash variant="lavender" grain className="-z-10" />
+              <Status detail="sold through Polar">Pricing</Status>
+              <H2 id="pricing-title" className="mt-6">
+                Try it for a week. Then pay once.
+              </H2>
+              <p className="mt-8 flex items-baseline gap-3 readout text-[76px] leading-none sm:text-[96px]">
+                {PRICE}
+                <span className="font-sans text-[17px] font-medium tracking-normal text-muted-foreground [font-stretch:100%]">
+                  once
+                </span>
+              </p>
+              <p className="mt-6 max-w-md text-[17px] leading-relaxed text-ink-2/85">
+                Use everything free for {TRIAL_DAYS} days. Then buy a license through Polar. One license covers every
+                account on your Mac.
+              </p>
+              <div className={`${CTA_ROW} mt-8`}>
+                <TrialButton />
+                <BuyButton />
+              </div>
             </div>
-          </Reveal>
-        </div>
 
-        <div className="mx-auto mt-14 max-w-4xl sm:mt-16">
-          <Reveal>
-            <H3>What happens after the trial</H3>
-            <p className="mt-2 text-muted-foreground xl:text-lg">
-              Nothing is taken away or switched off behind your back. The fans simply go back to macOS.
-            </p>
-          </Reveal>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <Reveal className="rounded-2xl bg-muted p-6">
-              <p className="flex items-center gap-2 font-display text-lg font-medium">
-                <Check className="size-5 text-brand-content" aria-hidden="true" /> Keeps working
+            <div className="border-t border-ink/8 bg-white px-6 py-10 sm:px-10 sm:py-14 lg:border-t-0 lg:border-l xl:px-14">
+              <h3 className="display text-[22px] leading-tight font-[600]">After the trial</h3>
+              <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">
+                Airflow keeps showing what your Mac is doing. Taking control of the fans needs a license.
               </p>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground xl:text-base">
-                {KEEPS.map((k) => (
-                  <li key={k}>{k}</li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal delay={90} className="rounded-2xl bg-muted p-6">
-              <p className="flex items-center gap-2 font-display text-lg font-medium">
-                <Lock className="size-5 text-brand-content" aria-hidden="true" /> Needs a license
+              <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <div>
+                  <p className="font-mono text-[12.5px] font-medium text-muted-foreground">Keeps working</p>
+                  <List items={KEEPS} icon="keep" />
+                </div>
+                <div>
+                  <p className="font-mono text-[12.5px] font-medium text-muted-foreground">Needs a license</p>
+                  <List items={NEEDS} icon="lock" />
+                </div>
+              </div>
+              <p className="mt-10 border-t border-ink/8 pt-5 text-[14.5px] text-muted-foreground">
+                Enter your key in Airflow’s Settings, under License.
               </p>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground xl:text-base">
-                <li>Fan control: presets, curves, fixed speeds, Full blast and the hotkeys</li>
-              </ul>
-            </Reveal>
+            </div>
           </div>
-        </div>
-      </Container>
-    </section>
+        </Reveal>
+      </Rail>
+    </Band>
   );
 }

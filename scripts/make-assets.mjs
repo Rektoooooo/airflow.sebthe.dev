@@ -1,42 +1,41 @@
-// One-off: derives the web assets from Airflow's screenshots. Run: node scripts/make-assets.mjs <screenshots dir>
+// Derives the web images from Airflow's screenshots. Run: node scripts/make-assets.mjs <Airflow/screenshots>
+// Every screenshot is a 2x capture, so each one gets a 2x WebP and a half-size 1x WebP. The settings shots are
+// cropped to the part a card shows (no sidebar), so the files stay small and the text stays at its real size.
 import sharp from "sharp";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 const dir = process.argv[2];
 if (!dir) throw new Error("usage: node scripts/make-assets.mjs <screenshots dir>");
-mkdirSync("src/assets", { recursive: true });
+const out = "src/assets";
+mkdirSync(out, { recursive: true });
+for (const f of readdirSync(out)) if (/\.(webp|png)$/.test(f)) rmSync(join(out, f));
 
+/** name: [source, crop or null] */
 const shots = {
-  "1-popover-auto": 640,
-  "2-popover-full-blast-dark": 640,
-  "3-fan-animation-and-menu-bar": 1464,
-  "7-settings-presets": 1640,
-  "8-settings-sensors-dark": 1640,
-  "9-settings-helper": 1640,
-  "4-onboarding-welcome": 1120,
+  "popover-auto": ["1-popover-auto.png", null],
+  "popover-full-blast": ["2-popover-full-blast-dark.png", null],
+  "fan-strip": ["3-fan-animation-and-menu-bar.png", null],
+  presets: ["7-settings-presets.png", { left: 296, top: 186, width: 1344, height: 1014 }],
+  sensors: ["8-settings-sensors-dark.png", { left: 296, top: 186, width: 1344, height: 1014 }],
+  helper: ["9-settings-helper.png", { left: 296, top: 186, width: 1344, height: 762 }],
 };
-for (const [name, width] of Object.entries(shots)) {
-  await sharp(join(dir, `${name}.png`))
-    .resize({ width, withoutEnlargement: true })
-    .webp({ quality: 86 })
-    .toFile(`src/assets/${name}.webp`);
+
+for (const [name, [file, crop]] of Object.entries(shots)) {
+  const base = crop ? sharp(join(dir, file)).extract(crop) : sharp(join(dir, file));
+  const buf = await base.png().toBuffer();
+  const { width } = await sharp(buf).metadata();
+  await sharp(buf).webp({ quality: 84, effort: 6 }).toFile(`${out}/${name}@2x.webp`);
+  await sharp(buf)
+    .resize({ width: Math.round(width / 2) })
+    .webp({ quality: 86, effort: 6 })
+    .toFile(`${out}/${name}.webp`);
 }
 
 const icon = join(dir, "10-app-icon.png");
-await sharp(icon).resize(128).png().toFile("src/assets/icon.png");
+for (const size of [64, 128, 224]) {
+  await sharp(icon).resize(size).webp({ quality: 90, effort: 6 }).toFile(`${out}/icon-${size}.webp`);
+}
 await sharp(icon).resize(64).png().toFile("public/favicon.png");
 await sharp(icon).resize(180).png().toFile("public/apple-touch-icon.png");
-
-const wash = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-<defs>
-<radialGradient id="a" cx="15%" cy="100%" r="70%"><stop offset="0" stop-color="#f9b6a8"/><stop offset="1" stop-color="#f9b6a8" stop-opacity="0"/></radialGradient>
-<radialGradient id="b" cx="85%" cy="100%" r="70%"><stop offset="0" stop-color="#c08cf8"/><stop offset="1" stop-color="#c08cf8" stop-opacity="0"/></radialGradient>
-<radialGradient id="c" cx="50%" cy="115%" r="70%"><stop offset="0" stop-color="#8199fb"/><stop offset="1" stop-color="#8199fb" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="1200" height="630" fill="#f3f1ff"/><rect width="1200" height="630" fill="url(#a)"/><rect width="1200" height="630" fill="url(#b)"/><rect width="1200" height="630" fill="url(#c)"/></svg>`);
-const big = await sharp(icon).resize(300).png().toBuffer();
-await sharp(wash)
-  .composite([{ input: big, gravity: "center" }])
-  .jpeg({ quality: 88 })
-  .toFile("public/og-image.jpg");
+// public/og-image.jpg is rendered from scripts/og.html (see README).

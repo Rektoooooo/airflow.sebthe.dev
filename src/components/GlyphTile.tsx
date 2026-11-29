@@ -1,12 +1,12 @@
 import type { LucideIcon } from "lucide-react";
 import { cx } from "./layout";
 
-// Tints run through the brand palette, like the glyph tiles in the app.
-export const TINTS = {
-  peach: "from-[#ffc9bd] via-[#f7b2b9] to-[#e7a6d6]",
-  pink: "from-[#f9c2d6] via-[#e9a9dc] to-[#cf9cf2]",
-  violet: "from-[#dcb8ff] via-[#c29af9] to-[#a59cfb]",
-  blue: "from-[#c6c9ff] via-[#a3abfb] to-[#8199fb]",
+// The app's glyph tiles: a glossy gradient square with a white symbol (sensors, presets, settings rail).
+const TINTS = {
+  coral: "from-[#ffb4a1] to-[#f0717a]",
+  violet: "from-[#d1a8ff] to-[#9b6cf6]",
+  blue: "from-[#a9b8ff] to-[#5f7cf6]",
+  mint: "from-[#8fe0c4] to-[#3fb592]",
 } as const;
 
 export function GlyphTile({
@@ -22,12 +22,12 @@ export function GlyphTile({
     <span
       aria-hidden="true"
       className={cx(
-        "flex size-10 items-center justify-center rounded-xl bg-linear-to-br text-white shadow-[0_1px_2px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.45)]",
+        "flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-linear-to-b text-white shadow-[0_6px_14px_-6px_rgba(60,40,140,0.45),inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-1px_0_rgba(0,0,0,0.08)]",
         TINTS[tint],
         className,
       )}
     >
-      <Icon className="size-5" strokeWidth={2} />
+      <Icon className="size-[19px]" strokeWidth={2.1} />
     </span>
   );
 }

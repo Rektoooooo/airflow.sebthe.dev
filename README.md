@@ -2,14 +2,29 @@
 
 The public site for Airflow, the fan-control menu bar app for Apple Silicon Macs. Vite + React + TypeScript +
 Tailwind 4, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. The custom domain
-comes from `public/CNAME`. It is a sibling of the Bow site and shares its structure and look.
+comes from `public/CNAME`.
+
+It belongs to the same family as the Bow and Home Row sites (a framed hero on a pastel wash, rails with hairline
+bands, the same easing and calm copy) but has its own type and motif: Mona Sans set semi-expanded, JetBrains Mono for
+status lines and readouts, and streamlines drawn from the icon's three waves. Light only, like its siblings. Design
+notes: `tasks/todo.md`.
 
 ## Where things are
 
-- `src/sections/`: the single page (hero, features, safety, pricing, requirements and privacy, footer).
-- `src/lib/config.ts`: `CHECKOUT_URL` (the Polar checkout link, still a placeholder) and the DMG path.
-- `src/assets/`: the screenshots, derived from Airflow's `screenshots/` by `scripts/make-assets.mjs`.
+- `src/sections/`: the single page (hero, why Airflow, features, safety, pricing, requirements and privacy,
+  closing banner and footer).
+- `src/components/`: nav, buttons, the wash and `Streamlines`, the toast demo, layout and type.
+- `src/lib/config.ts`: `CHECKOUT_URL` (the Polar checkout link, still a placeholder), the DMG path and the price.
+- `src/assets/`: 1x and 2x WebP screenshots and icons, made from Airflow's `screenshots/` by
+  `node scripts/make-assets.mjs ../Airflow/screenshots` (it also writes `public/favicon.png` and
+  `public/apple-touch-icon.png`).
+- `public/og-image.jpg`: the link preview, a 1200 × 630 screenshot of `scripts/og.html`.
 - `public/`: copied verbatim into `dist/` by the build.
+
+## Before the first release
+
+Paste the Polar checkout link into `CHECKOUT_URL` in `src/lib/config.ts` and commit it: Airflow's
+`Scripts/publish.sh` refuses to publish while it is `"#"`, and it only commits `public/` itself.
 
 ## Written by Airflow's release script
 
@@ -22,9 +37,10 @@ until then.
 
 ```sh
 npm install
-npm run dev       # http://localhost:5173
+npm run dev       # http://localhost:5173 (.claude/launch.json uses 5188)
 npm run build     # type-checks, then writes dist/
 npm run preview   # serves dist/ locally
 ```
 
-The site sets no cookies and loads no third-party scripts, fonts or images.
+The site sets no cookies and loads no third-party scripts, fonts or images: the fonts are self-hosted through
+Fontsource.
