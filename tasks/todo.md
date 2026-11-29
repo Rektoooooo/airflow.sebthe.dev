@@ -87,8 +87,12 @@ Goal: the Airflow sales page should read as a sibling of Bow (bowbrowser.sebthe.
   Reduced motion: everything visible from the start, streaks still.
 - **Built output:** `dist/` holds `CNAME`, `appcast.xml` (byte-identical to `public/`, xmllint clean) and
   `updates/.gitkeep`. The only absolute URLs are the site's own canonical/OG links and XML namespaces.
+- **At 2x density** every image's `currentSrc` is its `@2x` file and loads. A fresh clone builds with `npm ci` (the
+  lockfile carries the Linux builds of rolldown, lightningcss, Tailwind's oxide and sharp).
 - **Bugs found and fixed on the way:** the dev server served stale Tailwind CSS after `index.css` was deleted and
   recreated (restart fixed it); the failsafe gauge labels collided at every width; the closing banner's meta line
-  overflowed on phones; the streamlines crossed the headline.
+  overflowed on phones; the streamlines crossed the headline; the overlapping hero popovers hid each other's
+  readouts; screenshot text under 9 px (phone hero, fan strip, helper shot).
+- **Not checked:** Safari (Chromium only).
 - **Waiting on the user:** the Polar checkout link in `CHECKOUT_URL`; the public GitHub repo, Pages and the DNS record
   for airflow.sebthe.dev.
