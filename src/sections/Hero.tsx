@@ -101,7 +101,8 @@ export function Hero() {
             </p>
           </header>
 
-          <div className="relative mx-auto flex w-full max-w-[520px] items-start justify-center lg:max-w-[600px]">
+          {/* Side by side with a small gap, so neither popover hides the other's readouts. */}
+          <div className="relative mx-auto flex w-full max-w-[520px] items-start justify-center gap-[4%] lg:max-w-[600px]">
             <Popover
               src={auto}
               src2x={auto2x}
@@ -109,7 +110,8 @@ export function Hero() {
               alt="Airflow’s menu bar popover on Auto: both fans off and resting while cool, CPU at 62 °C"
               delay={420}
               bob={0}
-              className="z-10 mt-14 sm:mt-20"
+              // Two popovers would shrink to half size on phones; there only the Full blast one shows, larger.
+              className="z-10 mt-20 max-sm:hidden"
             />
             <Popover
               src={blast}
@@ -118,7 +120,7 @@ export function Hero() {
               alt="The popover in dark mode on Full blast: the fans at 4 297 and 4 740 rpm, and a toast saying Full blast · confirmed"
               delay={540}
               bob={-2.75}
-              className="-ml-[6%]"
+              className="max-sm:w-[84%]"
             />
           </div>
         </div>

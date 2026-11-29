@@ -1,25 +1,35 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useOnScreen, usePrefersReducedMotion } from "../lib/motion";
 import { cx } from "./layout";
 
 /**
- * The app's toast, replaying a change: "Applying…" with a sweep line, then "Full blast · confirmed". Both labels
- * share one grid cell, so the pill never changes size. Without motion it just shows the confirmation.
+ * The app's toast, playing one change as it scrolls into view: "Applying…" with a sweep line, then it rests on
+ * "Full blast · confirmed". Both labels share one grid cell, so the pill never changes size. Without motion it
+ * just shows the confirmation.
  */
 export function ToastDemo({ className }: { className?: string }) {
-  const [ref, onScreen] = useOnScreen<HTMLDivElement>("0px");
+  const [ref, onScreen] = useOnScreen<HTMLDivElement>("-15% 0px");
   const reduced = usePrefersReducedMotion();
   const [confirmed, setConfirmed] = useState(true);
+  const played = useRef(false);
 
   useEffect(() => {
-    if (!onScreen || reduced) return;
-    let timer: number;
-    const loop = (next: boolean) => {
-      setConfirmed(next);
-      timer = window.setTimeout(() => loop(!next), next ? 2800 : 1600);
+    if (!onScreen || reduced || played.current) return;
+    played.current = true;
+    setConfirmed(false);
+    let done = false;
+    const timer = window.setTimeout(() => {
+      done = true;
+      setConfirmed(true);
+    }, 1700);
+    // Scrolled away before it finished: rest on the confirmation, and play again next time.
+    return () => {
+      window.clearTimeout(timer);
+      if (!done) {
+        played.current = false;
+        setConfirmed(true);
+      }
     };
-    loop(false);
-    return () => window.clearTimeout(timer);
   }, [onScreen, reduced]);
 
   const shown = confirmed || reduced;

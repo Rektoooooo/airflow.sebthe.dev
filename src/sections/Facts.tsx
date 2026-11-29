@@ -42,7 +42,7 @@ export function FactsSection() {
             <Title id="requirements-title">What you need.</Title>
             <Facts
               rows={[
-                { label: "Mac", value: "Any Mac with Apple Silicon." },
+                { label: "Mac", value: "A Mac with Apple Silicon." },
                 { label: "macOS", value: "macOS 26 or later." },
                 {
                   label: "Helper",
@@ -58,7 +58,8 @@ export function FactsSection() {
             />
           </Reveal>
           <Reveal delay={80} className="mt-8">
-            <div className="relative overflow-hidden rounded-[20px] p-5 ring-1 ring-ink/6 sm:p-7">
+            {/* Peeks in at 0.83x and is cropped by the box, so its UI text stays above 10 px. */}
+            <div className="relative h-[230px] overflow-hidden rounded-[20px] ring-1 ring-ink/6 sm:h-[280px]">
               <Wash variant="periwinkle" />
               <Shot
                 src={helper}
@@ -66,7 +67,7 @@ export function FactsSection() {
                 width={672}
                 height={381}
                 alt="Airflow’s Helper settings: helper running as root, 2 fans, registration enabled"
-                className="relative w-full rounded-[12px] shadow-[0_24px_50px_-26px_rgba(60,40,140,0.45)]"
+                className="absolute top-6 left-6 w-[560px] max-w-none rounded-[12px] shadow-[0_24px_50px_-26px_rgba(60,40,140,0.45)] ring-1 ring-white/80 sm:top-7 sm:left-7"
               />
             </div>
           </Reveal>

@@ -135,16 +135,26 @@ export function Features() {
         </div>
 
         <Reveal className="mt-12">
-          <div className="relative overflow-hidden rounded-[22px] px-3 py-8 ring-1 ring-ink/6 sm:px-10 sm:py-14">
+          <div className="relative overflow-hidden rounded-[22px] ring-1 ring-ink/6">
             <Wash variant="periwinkle" />
-            <Shot
-              src={strip}
-              src2x={strip2x}
-              width={732}
-              height={250}
-              alt="The fan drawn at off, 1 520, 2 680 and 4 296 rpm, the menu bar icon’s four states, and four themes: Lavender, Mint, Midnight and Ember"
-              className="relative mx-auto w-full max-w-[732px] rounded-[14px]"
-            />
+            {/* Never narrower than 600 px (0.82x, labels above 9 px): on phones it swipes sideways instead. */}
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Fan speeds, menu bar icons and themes"
+              className="relative [scrollbar-width:none] overflow-x-auto px-4 py-8 sm:px-10 sm:py-14 [&::-webkit-scrollbar]:hidden"
+            >
+              <div className="mx-auto w-full max-w-[732px] min-w-[600px]">
+                <Shot
+                  src={strip}
+                  src2x={strip2x}
+                  width={732}
+                  height={250}
+                  alt="The fan drawn at off, 1 520, 2 680 and 4 296 rpm, the menu bar icon’s four states, and four themes: Lavender, Mint, Midnight and Ember"
+                  className="w-full rounded-[14px]"
+                />
+              </div>
+            </div>
           </div>
           <Caption title="Fans that turn at their real speed.">
             The fans in the popover spin as fast as the real ones report. The menu bar icon stays plain and only shows a
