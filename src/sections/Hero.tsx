@@ -53,7 +53,7 @@ export function Hero() {
             width={608}
             height={1186}
             eager
-            className="max-w-[300px] flex-1 basis-0 rounded-t-3xl shadow-[0_20px_50px_-12px_rgba(60,40,120,0.35)] ring-1 ring-black/8"
+            className="max-w-[300px] min-w-0 flex-1 basis-0 rounded-t-3xl shadow-[0_20px_50px_-12px_rgba(60,40,120,0.35)] ring-1 ring-black/8"
           />
           <Shot
             src={dark}
@@ -61,7 +61,7 @@ export function Hero() {
             width={608}
             height={1188}
             eager
-            className="mt-10 max-w-[300px] flex-1 basis-0 rounded-t-3xl shadow-[0_20px_50px_-12px_rgba(60,40,120,0.35)] ring-1 ring-black/8"
+            className="mt-10 max-w-[300px] min-w-0 flex-1 basis-0 rounded-t-3xl shadow-[0_20px_50px_-12px_rgba(60,40,120,0.35)] ring-1 ring-black/8"
           />
         </div>
         <div className="pointer-events-none absolute inset-0 z-20 rounded-xl shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] md:rounded-2xl lg:rounded-3xl" />
