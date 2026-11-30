@@ -1,9 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
-  <channel>
-    <title>Airflow</title>
-    <link>https://airflow.sebthe.dev/appcast.xml</link>
-    <description>Airflow updates</description>
-    <language>en</language>
-  </channel>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+    <channel>
+        <title>Airflow</title>
+        <link>https://airflow.sebthe.dev/appcast.xml</link>
+        <description>Airflow updates</description>
+        <language>en</language>
+        <item>
+            <title>0.2.0</title>
+            <pubDate>Mon, 30 Nov 2026 14:11:52 +0100</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://airflow.sebthe.dev/updates/Airflow-0.2.0.zip" length="4008524" type="application/octet-stream" sparkle:edSignature="L7kG9yjRTfIUaOvTNeGNB9UJdVfIi2yPu8uLuwhn+9WKKfG63IR566/C2BHcn4mXIK3o9Ojn0VQwFRT7USusCw=="/>
+        </item>
+    </channel>
 </rss>
