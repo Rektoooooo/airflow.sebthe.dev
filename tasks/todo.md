@@ -96,4 +96,7 @@ Goal: the Airflow sales page should read as a sibling of Bow (bowbrowser.sebthe.
 - **Not checked:** Safari (Chromium only).
 - **Polar:** `CHECKOUT_URL` now holds the real checkout link; the pricing and requirements copy says a license works
   on up to 3 Macs (freed in Polar's customer portal) and how tax is handled (EU incl. VAT, US sales tax at checkout).
-- **Waiting on the user:** the public GitHub repo, Pages and the DNS record for airflow.sebthe.dev.
+- **Published (2026-11-30):** public repo github.com/Rektoooooo/airflow.sebthe.dev, Pages from GitHub Actions with
+  the custom domain airflow.sebthe.dev; the first deploy passed and Pages serves the page and the feed for that name.
+- **Waiting on the user:** the DNS record (Namecheap: CNAME `airflow` → `rektoooooo.github.io`); then enforce HTTPS
+  in the Pages settings once GitHub has issued the certificate.
