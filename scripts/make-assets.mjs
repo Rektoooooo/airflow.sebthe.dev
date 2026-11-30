@@ -1,6 +1,7 @@
 // Derives the web images from Airflow's screenshots. Run: node scripts/make-assets.mjs <Airflow/screenshots>
-// Every screenshot is a 2x capture, so each one gets a 2x WebP and a half-size 1x WebP. The settings shots are
-// cropped to the part a card shows (no sidebar), so the files stay small and the text stays at its real size.
+// The screenshots are 3x captures (Airflow --render-snapshots <dir> --site --snapshot-scale 3), so each one gets a
+// 3x WebP and 2x and 1x WebPs scaled down from it. The settings shots are cropped to the part a card shows (no
+// sidebar). UI text and gradients smear at ordinary WebP settings, so these use quality 92 with sharp colour edges.
 import sharp from "sharp";
 import { mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -16,20 +17,26 @@ const shots = {
   "popover-auto": ["1-popover-auto.png", null],
   "popover-full-blast": ["2-popover-full-blast-dark.png", null],
   "fan-strip": ["3-fan-animation-and-menu-bar.png", null],
-  presets: ["7-settings-presets.png", { left: 296, top: 186, width: 1344, height: 1014 }],
-  sensors: ["8-settings-sensors-dark.png", { left: 296, top: 186, width: 1344, height: 1014 }],
-  helper: ["9-settings-helper.png", { left: 296, top: 186, width: 1344, height: 762 }],
+  presets: ["7-settings-presets.png", { left: 444, top: 279, width: 2016, height: 1521 }],
+  sensors: ["8-settings-sensors-dark.png", { left: 444, top: 279, width: 2016, height: 1521 }],
+  helper: ["9-settings-helper.png", { left: 444, top: 279, width: 2016, height: 1143 }],
 };
 
 for (const [name, [file, crop]] of Object.entries(shots)) {
   const base = crop ? sharp(join(dir, file)).extract(crop) : sharp(join(dir, file));
   const buf = await base.png().toBuffer();
   const { width } = await sharp(buf).metadata();
-  await sharp(buf).webp({ quality: 84, effort: 6 }).toFile(`${out}/${name}@2x.webp`);
-  await sharp(buf)
-    .resize({ width: Math.round(width / 2) })
-    .webp({ quality: 86, effort: 6 })
-    .toFile(`${out}/${name}.webp`);
+  const webp = { quality: 92, smartSubsample: true, effort: 6 };
+  await sharp(buf).webp(webp).toFile(`${out}/${name}@3x.webp`);
+  for (const [suffix, scale] of [
+    ["@2x", 2],
+    ["", 1],
+  ]) {
+    await sharp(buf)
+      .resize({ width: Math.round((width * scale) / 3), kernel: "lanczos3" })
+      .webp(webp)
+      .toFile(`${out}/${name}${suffix}.webp`);
+  }
 }
 
 const icon = join(dir, "10-app-icon.png");

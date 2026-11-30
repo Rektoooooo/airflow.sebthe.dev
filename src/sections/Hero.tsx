@@ -7,12 +7,15 @@ import { cx } from "../components/layout";
 import { PRICE, TRIAL_DAYS } from "../lib/config";
 import auto from "../assets/popover-auto.webp";
 import auto2x from "../assets/popover-auto@2x.webp";
+import auto3x from "../assets/popover-auto@3x.webp";
 import blast from "../assets/popover-full-blast.webp";
 import blast2x from "../assets/popover-full-blast@2x.webp";
+import blast3x from "../assets/popover-full-blast@3x.webp";
 
 function Popover({
   src,
   src2x,
+  src3x,
   alt,
   height,
   delay,
@@ -21,6 +24,7 @@ function Popover({
 }: {
   src: string;
   src2x: string;
+  src3x: string;
   alt: string;
   height: number;
   delay: number;
@@ -36,6 +40,7 @@ function Popover({
         <Shot
           src={src}
           src2x={src2x}
+          src3x={src3x}
           alt={alt}
           width={304}
           height={height}
@@ -106,8 +111,9 @@ export function Hero() {
             <Popover
               src={auto}
               src2x={auto2x}
+              src3x={auto3x}
               height={593}
-              alt="Airflow’s menu bar popover on Auto: both fans off and resting while cool, CPU at 62 °C"
+              alt="Airflow’s menu bar popover on Auto: both fans off and resting while cool, with live temperatures"
               delay={420}
               bob={0}
               // Two popovers would shrink to half size on phones; there only the Full blast one shows, larger.
@@ -116,8 +122,9 @@ export function Hero() {
             <Popover
               src={blast}
               src2x={blast2x}
+              src3x={blast3x}
               height={594}
-              alt="The popover in dark mode on Full blast: the fans at 4 297 and 4 740 rpm, and a toast saying Full blast · confirmed"
+              alt="The popover in dark mode on Full blast: both fans spinning up, and a toast saying Full blast · confirmed"
               delay={540}
               bob={-2.75}
               className="max-sm:w-[84%]"

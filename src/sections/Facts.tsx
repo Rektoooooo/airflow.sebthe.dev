@@ -6,6 +6,7 @@ import { Shot } from "../components/Shot";
 import { Wash } from "../components/Wash";
 import helper from "../assets/helper.webp";
 import helper2x from "../assets/helper@2x.webp";
+import helper3x from "../assets/helper@3x.webp";
 
 /** Label on the left, the fact on the right, ruled like a settings group. */
 function Facts({ rows }: { rows: { label: string; value: ReactNode }[] }) {
@@ -68,6 +69,7 @@ export function FactsSection() {
               <Shot
                 src={helper}
                 src2x={helper2x}
+                src3x={helper3x}
                 width={672}
                 height={381}
                 alt="Airflow’s Helper settings: helper running as root, 2 fans, registration enabled"

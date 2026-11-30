@@ -9,10 +9,13 @@ import { GlyphTile } from "../components/GlyphTile";
 import { ToastDemo } from "../components/ToastDemo";
 import presets from "../assets/presets.webp";
 import presets2x from "../assets/presets@2x.webp";
+import presets3x from "../assets/presets@3x.webp";
 import sensors from "../assets/sensors.webp";
 import sensors2x from "../assets/sensors@2x.webp";
+import sensors3x from "../assets/sensors@3x.webp";
 import strip from "../assets/fan-strip.webp";
 import strip2x from "../assets/fan-strip@2x.webp";
+import strip3x from "../assets/fan-strip@3x.webp";
 
 /** Ink title, then muted text: the family's card caption. */
 function Caption({ title, children }: { title: string; children: ReactNode }) {
@@ -33,7 +36,7 @@ function WindowCard({
 }: {
   title: string;
   children: ReactNode;
-  art: { src: string; src2x: string; alt: string };
+  art: { src: string; src2x: string; src3x: string; alt: string };
   variant: "lavender" | "midnight";
   index: number;
 }) {
@@ -112,6 +115,7 @@ export function Features() {
             art={{
               src: presets,
               src2x: presets2x,
+              src3x: presets3x,
               alt: "Airflow’s Presets settings: Auto, Full blast, Quiet and Gaming, with Quiet set to a curve on CPU",
             }}
             variant="lavender"
@@ -125,7 +129,8 @@ export function Features() {
             art={{
               src: sensors,
               src2x: sensors2x,
-              alt: "Airflow’s Sensors settings in dark mode: CPU, GPU and hottest at 60 °C, then each performance core, with sparklines",
+              src3x: sensors3x,
+              alt: "Airflow’s Sensors settings in dark mode: CPU, GPU and hottest, then each core, with sparklines",
             }}
             variant="midnight"
             index={1}
@@ -148,6 +153,7 @@ export function Features() {
                 <Shot
                   src={strip}
                   src2x={strip2x}
+                  src3x={strip3x}
                   width={732}
                   height={250}
                   alt="The fan drawn at off, 1 520, 2 680 and 4 296 rpm, the menu bar icon’s four states, and four themes: Lavender, Mint, Midnight and Ember"
