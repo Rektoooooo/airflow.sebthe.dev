@@ -94,8 +94,8 @@ export function Hero() {
               style={{ animationDelay: "220ms" }}
               className="mt-6 max-w-[34em] animate-fade-up text-[17px] leading-relaxed text-ink-2/85 sm:text-lg"
             >
-              A menu bar app that sets your fans and checks that they really changed. Every run starts from Auto, and if
-              the helper stops or the Mac runs hot, the fans go back to macOS.
+              A menu bar app that sets your fans and checks that they really changed. Every run starts from Auto. If the
+              helper stops, the fans go back to macOS; if the Mac runs hot, they go to full speed.
             </p>
             <div data-hero-cta style={{ animationDelay: "300ms" }} className={cx(CTA_ROW, "mt-8 animate-fade-up")}>
               <TrialButton />

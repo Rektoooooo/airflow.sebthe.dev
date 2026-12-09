@@ -53,7 +53,7 @@ function FailsafeGauge() {
       <div
         className="relative mt-16 mb-9"
         role="img"
-        aria-label="Fans go back to macOS at 95 °C and your setting resumes under 85 °C, on a scale from 60 to 110 °C"
+        aria-label="Fans go to full speed at 95 °C and your setting resumes under 85 °C, on a scale from 60 to 110 °C"
       >
         <div className="h-2.5 overflow-hidden rounded-full bg-ink/7">
           <div
@@ -86,9 +86,9 @@ function FailsafeGauge() {
       </div>
 
       <p className="text-[15.5px] leading-relaxed text-muted-foreground">
-        If the hottest core stays at 95 °C or above for 3 seconds while a fan is held below its maximum, those fans go
-        back to macOS until everything is under 85 °C. Both numbers are adjustable. It never slows a fan that is already
-        at full speed.
+        If the hottest core stays at 95 °C or above for 3 seconds while a fan is held below its maximum, those fans run
+        at full speed until everything is under 85 °C. Both numbers are adjustable, and you can switch it on for Auto
+        too. It never slows a fan that is already at full speed.
       </p>
     </div>
   );
@@ -107,8 +107,8 @@ export function Safety() {
               Built so it can’t lock you out.
             </H2>
             <Lead className="mt-5 max-w-xl">
-              When the Mac sleeps, when the helper stops and when the Mac runs hot, the fans go back to macOS, which
-              runs them as it always has.
+              When the Mac sleeps or the helper stops, the fans go back to macOS, which runs them as it always has. When
+              the Mac runs hot, they go to full speed.
             </Lead>
           </Reveal>
           <Reveal delay={100} className="mt-10">
