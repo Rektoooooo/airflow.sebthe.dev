@@ -6,6 +6,15 @@
         <description>Airflow updates</description>
         <language>en</language>
         <item>
+            <title>0.2.2</title>
+            <pubDate>Wed, 09 Dec 2026 21:05:29 +0100</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>0.2.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://airflow.sebthe.dev/updates/Airflow-0.2.2.zip" length="4027077" type="application/octet-stream" sparkle:edSignature="wvOhWAUU0N0HzDfxEWwTPW8GWjLjnbVNml8CZ7c1zyii8bxMFCMCIuQxJnLCAjYvHuhA+mbYUgEF3n/TvbhOAw=="/>
+        </item>
+        <item>
             <title>0.2.1</title>
             <pubDate>Tue, 01 Dec 2026 15:48:37 +0100</pubDate>
             <sparkle:version>3</sparkle:version>
