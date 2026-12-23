@@ -71,6 +71,16 @@ export function Footer() {
           </div>
           <div className="font-mono text-[12.5px] leading-6 text-muted-foreground md:text-right">
             <p>© 2026 Sebastián Kučera</p>
+            <p>
+              <a
+                href="https://x.com/Rektoooooo"
+                target="_blank"
+                rel="noopener"
+                className="decoration-ink/30 decoration-dotted underline-offset-4 hover:underline"
+              >
+                @Rektoooooo on X
+              </a>
+            </p>
             <p>Payments handled by Polar</p>
           </div>
         </div>
